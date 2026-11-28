@@ -18,51 +18,14 @@ import matplotlib.pyplot as plt
 from scipy.interpolate import RegularGridInterpolator
 import device as d
 
-GAMMA = 1.7609e8
-sx = np.array([[0, 1], [1, 0]]) / 2
-sy = np.array([[0, -1j], [1j, 0]]) / 2
-sz = np.array([[1, 0], [0, -1]]) / 2
-I2, I4 = np.eye(2), np.eye(4)
-S1 = [np.kron(s, I2) for s in (sx, sy, sz)]
-S2 = [np.kron(I2, s) for s in (sx, sy, sz)]
-sing = np.array([0, 1, -1, 0]) / np.sqrt(2)
-PS = np.outer(sing, sing).astype(complex)
-PT = I4 - PS
-S1S2 = sum(a @ b for a, b in zip(S1, S2))
+from spin_pair import phi_rec as _phi_rec, hyperfine_samples
 
 rng = np.random.default_rng(1)
-N = 1500
-h_e = rng.normal(0, 0.5 / np.sqrt(3), (N, 3))
-h_h = rng.normal(0, 1.0 / np.sqrt(3), (N, 3))
-
-
-def spre(A):  return np.kron(I4, A)          # vec(A rho), column stacking
-def spost(A): return np.kron(A.T, I4)        # vec(rho A)
-
-
-# spin-relaxation superoperator: each spin depolarised at rate k_sr
-D_relax = np.zeros((16, 16), complex)
-for Sg in (S1, S2):
-    for a in Sg:
-        sig = 2 * a
-        D_relax += 0.25 * np.kron(sig.T, sig)
-    D_relax -= 0.75 * np.eye(16)
+HF = hyperfine_samples()
 
 
 def phi_rec(B, J, ksr, kS, kT, kd=3e7):
-    kS_, kT_, kd_, ksr_ = kS / GAMMA, kT / GAMMA, kd / GAMMA, ksr / GAMMA
-    f1, f2 = h_e.copy(), h_h.copy()
-    f1[:, 2] += B; f2[:, 2] += B
-    H = sum(f1[:, i, None, None] * S1[i] + f2[:, i, None, None] * S2[i] for i in range(3))
-    H = H - J * (2 * S1S2 + 0.5 * I4)
-    K = kS_ * PS + kT_ * PT + kd_ * I4
-    L = (-1j * np.stack([spre(h) - spost(h) for h in H])
-         - 0.5 * (spre(K) + spost(K)) + ksr_ * D_relax)
-    rho0 = (I4 / 4).reshape(-1, order="F")
-    rint = np.linalg.solve(-L, np.broadcast_to(rho0, (N, 16))[..., None])[..., 0]
-    rint = rint.reshape(N, 4, 4, order="F")
-    Y = kS_ * np.einsum('ij,nji->n', PS, rint) + kT_ * np.einsum('ij,nji->n', PT, rint)
-    return np.real(Y).mean()
+    return _phi_rec(B, J, ksr, kS, kT, kd, HF)
 
 
 def mc_pair(J, ksr, ratio, B=100.0, kS=1e8):

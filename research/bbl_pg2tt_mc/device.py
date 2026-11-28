@@ -70,7 +70,8 @@ def solve_current(VG, VD, zeta, par=P, full=False):
     if not full:
         return I
     pa_, pb_ = potentials(I)
-    return I, (pa_ - pb_) / abs(VD)          # current, fraction of V_D dropped at junction
+    # current, fraction of V_D dropped at the junction, potentials on each side of it
+    return I, (pa_ - pb_) / abs(VD), pa_, pb_
 
 
 def transfer(VGs, VD, zeta, par=P):
@@ -83,3 +84,15 @@ def sensitivity(VG, VD, zeta, par=P, h=1e-3):
     I1 = solve_current(VG, VD, zeta * (1 + h), par)
     I0 = solve_current(VG, VD, zeta * (1 - h), par)
     return (np.log(I1) - np.log(I0)) / (2 * h)
+
+
+def single_channel(VG, VD, kind, L, par=P):
+    """Reference single-polymer transistor of channel length L (no junction)."""
+    s = par["s"]
+    if kind == "p":
+        cp = VG - par["Vtp"]
+        g = Q * par["mu_p"] * par["W"] * par["t"] * par["p0"] * s / L
+        return g * (_sp(-cp / s) - _sp((VD - cp) / s))
+    cn = VG - par["Vtn"]
+    g = Q * par["mu_n"] * par["W"] * par["t"] * par["n0"] * s / L
+    return g * (_sp((cn - VD) / s) - _sp(cn / s))
