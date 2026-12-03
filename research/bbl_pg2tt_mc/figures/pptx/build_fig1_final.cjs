@@ -21,7 +21,7 @@ const line = (x, y, w, h, color, o = {}) =>
   s.addShape(pres.shapes.LINE, { x, y, w, h, line: Object.assign({ color, width: 1.25 }, o) });
 
 function sph(x, y, d, color, txt, fs) {
-  s.addText(txt, { shape: pres.shapes.OVAL, x, y, w: d, h: d, fill: { color }, line: { color: "FFFFFF", width: 0.4, transparency: 30 },
+  s.addText(txt, { shape: pres.shapes.OVAL, x, y, w: d, h: d, fill: { color }, line: { type: "none" },
     fontFace: F, fontSize: fs || (d > 0.26 ? 7.5 : 8), bold: true, color: "FFFFFF", align: "center", valign: "middle",
     margin: 0, shadow: shadow(0.32), objectName: tag(`sph:${color}`) });
 }
@@ -30,8 +30,6 @@ const bip = (x, y, d = 0.29) => sph(x, y, d, C.bip, "2+", 7);
 const elec = (x, y, d = 0.22, t = "−") => sph(x, y, d, C.elec, t);
 
 function card(x, y, w, h, letter, title) {
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.08, fill: { color: C.card }, line: { color: "E6E9EE", width: 0.5 },
-    shadow: shadow(0.12), objectName: tag("card") });
   T(letter, x + 0.1, y + 0.07, 0.2, 0.22, { bold: true, fontSize: 12 });
   T(title, x + 0.32, y + 0.08, w - 0.4, 0.2, { bold: true, fontSize: 8.5, color: C.grey });
 }
@@ -49,8 +47,6 @@ function zigzag(x, y, w, amp, color, ladder) {
 }
 function region(x, y, w, h, top, bot, kind) {
   s.addShape(pres.shapes.RECTANGLE, { x, y, w, h, fill: { color: bot }, line: { color: "C3CAD4", width: 0.5 }, objectName: tag(`bg:${top}:${bot}`) });
-  const col = kind === "p" ? "E79AA5" : "9DB8E8";
-  for (let yy = y + 0.2; yy < y + h - 0.1; yy += 0.36) zigzag(x + 0.06, yy, w - 0.12, 0.05, col, kind === "n");
 }
 const junction = (x, y, h) => line(x, y, 0, h, "7D8794", { width: 0.75, dashType: "dash" });
 
