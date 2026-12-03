@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg version="1.2" width="210mm" height="297mm" viewBox="0 0 21000 29700" preserveAspectRatio="xMidYMid" fill-rule="evenodd" stroke-width="28.222" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" xmlns:ooo="http://xml.openoffice.org/svg/export" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:presentation="http://sun.com/xmlns/staroffice/presentation" xmlns:smil="http://www.w3.org/2001/SMIL20/" xmlns:anim="urn:oasis:names:tc:opendocument:xmlns:animation:1.0" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" xml:space="preserve">
+ <defs class="ClipPathGroup">
+  <clipPath id="presentation_clip_path" clipPathUnits="userSpaceOnUse">
+   <rect x="0" y="0" width="21000" height="29700"/>
+  </clipPath>
+  <clipPath id="presentation_clip_path_shrink" clipPathUnits="userSpaceOnUse">
+   <rect x="21" y="29" width="20958" height="29641"/>
+  </clipPath>
+ </defs>
+ <defs>
+  <font id="EmbeddedFont_1" horiz-adv-x="2048">
+   <font-face font-family="Arial embedded" units-per-em="2048" font-weight="normal" font-style="normal" ascent="1852" descent="423"/>
+   <missing-glyph horiz-adv-x="2048" d="M 0,0 L 2047,0 2047,2047 0,2047 0,0 Z"/>
+   <glyph unicode="6" horiz-adv-x="942" d="M 1049,461 C 1049,312 1009,195 928,109 847,23 736,-20 594,-20 435,-20 314,39 230,157 146,275 104,447 104,672 104,916 148,1103 235,1234 322,1365 447,1430 608,1430 821,1430 955,1334 1010,1143 L 838,1112 C 803,1227 725,1284 606,1284 503,1284 424,1236 368,1141 311,1045 283,906 283,725 316,786 362,832 421,864 480,895 548,911 625,911 755,911 858,870 935,789 1011,708 1049,598 1049,461 Z M 866,453 C 866,555 841,634 791,689 741,744 671,772 582,772 498,772 430,748 379,699 327,650 301,582 301,496 301,387 328,298 382,229 435,160 504,125 588,125 675,125 743,154 792,213 841,271 866,351 866,453 Z"/>
+   <glyph unicode="5" horiz-adv-x="968" d="M 1053,459 C 1053,310 1009,193 921,108 832,23 710,-20 553,-20 422,-20 316,9 235,66 154,123 103,206 82,315 L 264,336 C 302,197 400,127 557,127 654,127 729,156 784,215 839,273 866,353 866,455 866,544 839,615 784,670 729,725 654,752 561,752 512,752 467,744 425,729 383,714 341,688 299,651 L 123,651 170,1409 971,1409 971,1256 334,1256 307,809 C 385,869 482,899 598,899 737,899 847,858 930,777 1012,696 1053,590 1053,459 Z"/>
+   <glyph unicode="3" horiz-adv-x="968" d="M 1049,389 C 1049,259 1008,158 925,87 842,16 724,-20 571,-20 428,-20 315,12 230,77 145,141 94,236 78,362 L 264,379 C 288,212 390,129 571,129 662,129 733,151 785,196 836,241 862,307 862,395 862,472 833,532 774,575 715,618 629,639 518,639 L 416,639 416,795 514,795 C 613,795 689,817 744,860 798,903 825,962 825,1038 825,1113 803,1173 759,1217 714,1260 648,1282 561,1282 482,1282 418,1262 369,1221 320,1180 291,1123 283,1049 L 102,1063 C 115,1178 163,1268 246,1333 328,1398 434,1430 563,1430 704,1430 814,1397 893,1332 971,1266 1010,1174 1010,1057 1010,967 985,894 935,838 884,781 811,743 715,723 L 715,719 C 820,708 902,672 961,613 1020,554 1049,479 1049,389 Z"/>
+   <glyph unicode="2" horiz-adv-x="930" d="M 103,0 L 103,127 C 137,205 179,274 228,334 277,393 328,447 382,496 436,544 490,589 543,630 596,671 643,713 686,754 729,795 763,839 790,884 816,929 829,981 829,1038 829,1115 806,1175 761,1218 716,1261 653,1282 572,1282 495,1282 432,1261 383,1220 333,1178 304,1119 295,1044 L 111,1061 C 124,1174 172,1263 255,1330 337,1397 443,1430 572,1430 714,1430 823,1397 900,1330 976,1263 1014,1167 1014,1044 1014,989 1002,935 977,881 952,827 914,773 865,719 816,665 721,581 582,468 505,405 444,349 399,299 354,248 321,200 301,153 L 1036,153 1036,0 103,0 Z"/>
+   <glyph unicode="1" horiz-adv-x="880" d="M 156,0 L 156,153 515,153 515,1237 197,1010 197,1180 530,1409 696,1409 696,153 1039,153 1039,0 156,0 Z"/>
+   <glyph unicode="0" horiz-adv-x="976" d="M 1059,705 C 1059,470 1018,290 935,166 852,42 729,-20 567,-20 405,-20 283,42 202,165 121,288 80,468 80,705 80,947 120,1128 199,1249 278,1370 402,1430 573,1430 739,1430 862,1369 941,1247 1020,1125 1059,944 1059,705 Z M 876,705 C 876,908 853,1056 806,1147 759,1238 681,1284 573,1284 462,1284 383,1239 335,1149 286,1059 262,911 262,705 262,505 287,359 336,266 385,173 462,127 569,127 675,127 753,174 802,269 851,364 876,509 876,705 Z"/>
+   <glyph unicode="." horiz-adv-x="196" d="M 187,0 L 187,219 382,219 382,0 187,0 Z"/>
+  </font>
+ </defs>
+ <defs class="TextShapeIndex">
+  <g ooo:slide="id1" ooo:id-list="id3"/>
+ </defs>
+ <defs class="EmbeddedBulletChars">
+  <g id="bullet-char-template-57356" transform="scale(0.00048828125,-0.00048828125)">
+   <path d="M 580,1141 L 1163,571 580,0 -4,571 580,1141 Z"/>
+  </g>
+  <g id="bullet-char-template-57354" transform="scale(0.00048828125,-0.00048828125)">
+   <path d="M 8,1128 L 1137,1128 1137,0 8,0 8,1128 Z"/>
+  </g>
+  <g id="bullet-char-template-10146" transform="scale(0.00048828125,-0.00048828125)">
+   <path d="M 174,0 L 602,739 174,1481 1456,739 174,0 Z M 1358,739 L 309,1346 659,739 1358,739 Z"/>
+  </g>
+  <g id="bullet-char-template-10132" transform="scale(0.00048828125,-0.00048828125)">
+   <path d="M 2015,739 L 1276,0 717,0 1260,543 174,543 174,936 1260,936 717,1481 1274,1481 2015,739 Z"/>
+  </g>
+  <g id="bullet-char-template-10007" transform="scale(0.00048828125,-0.00048828125)">
+   <path d="M 0,-2 C -7,14 -16,27 -25,37 L 356,567 C 262,823 215,952 215,954 215,979 228,992 255,992 264,992 276,990 289,987 310,991 331,999 354,1012 L 381,999 492,748 772,1049 836,1024 860,1049 C 881,1039 901,1025 922,1006 886,937 835,863 770,784 769,783 710,716 594,584 L 774,223 C 774,196 753,168 711,139 L 727,119 C 717,90 699,76 672,76 641,76 570,178 457,381 L 164,-76 C 142,-110 111,-127 72,-127 30,-127 9,-110 8,-76 1,-67 -2,-52 -2,-32 -2,-23 -1,-13 0,-2 Z"/>
+  </g>
+  <g id="bullet-char-template-10004" transform="scale(0.00048828125,-0.00048828125)">
+   <path d="M 285,-33 C 182,-33 111,30 74,156 52,228 41,333 41,471 41,549 55,616 82,672 116,743 169,778 240,778 293,778 328,747 346,684 L 369,508 C 377,444 397,411 428,410 L 1163,1116 C 1174,1127 1196,1133 1229,1133 1271,1133 1292,1118 1292,1087 L 1292,965 C 1292,929 1282,901 1262,881 L 442,47 C 390,-6 338,-33 285,-33 Z"/>
+  </g>
+  <g id="bullet-char-template-9679" transform="scale(0.00048828125,-0.00048828125)">
+   <path d="M 813,0 C 632,0 489,54 383,161 276,268 223,411 223,592 223,773 276,916 383,1023 489,1130 632,1184 813,1184 992,1184 1136,1130 1245,1023 1353,916 1407,772 1407,592 1407,412 1353,268 1245,161 1136,54 992,0 813,0 Z"/>
+  </g>
+  <g id="bullet-char-template-8226" transform="scale(0.00048828125,-0.00048828125)">
+   <path d="M 346,457 C 273,457 209,483 155,535 101,586 74,649 74,723 74,796 101,859 155,911 209,963 273,989 346,989 419,989 480,963 531,910 582,859 608,796 608,723 608,648 583,586 532,535 482,483 420,457 346,457 Z"/>
+  </g>
+  <g id="bullet-char-template-8211" transform="scale(0.00048828125,-0.00048828125)">
+   <path d="M -4,459 L 1135,459 1135,606 -4,606 -4,459 Z"/>
+  </g>
+  <g id="bullet-char-template-61548" transform="scale(0.00048828125,-0.00048828125)">
+   <path d="M 173,740 C 173,903 231,1043 346,1159 462,1274 601,1332 765,1332 928,1332 1067,1274 1183,1159 1299,1043 1357,903 1357,740 1357,577 1299,437 1183,322 1067,206 928,148 765,148 601,148 462,206 346,322 231,437 173,577 173,740 Z"/>
+  </g>
+ </defs>
+ <g>
+  <g id="id2" class="Master_Slide">
+   <g id="bg-id2" class="Background"/>
+   <g id="bo-id2" class="BackgroundObjects"/>
+  </g>
+ </g>
+ <g class="SlideGroup">
+  <g>
+   <g id="container-id1">
+    <g id="id1" class="Slide" clip-path="url(#presentation_clip_path)">
+     <g class="Page">
+      <g class="Graphic">
+       <g id="id3">
+        <rect class="BoundingBox" stroke="none" fill="none" x="1353" y="5754" width="18294" height="18191"/>
+        <defs>
+         <clipPath id="clip_path_1" clipPathUnits="userSpaceOnUse">
+          <path d="M 4800,7737 L 17602,7737 17602,20467 4800,20467 4800,7737 Z"/>
+         </clipPath>
+        </defs>
+        <g clip-path="url(#clip_path_1)">
+         <path fill="none" stroke="rgb(108,167,20)" d="M 4800,18052 L 4840,17967 4877,18209 4918,18268 4958,18477 4995,17912 5036,18092 5076,18055 5113,18243 5154,17861 5194,17912 5235,18114 5271,18198 5312,18158 5353,18243 5389,18085 5430,18206 5471,17979 5508,18158 5548,18155 5588,17795 5626,18224 5666,18385 5707,18015 5743,18481 5784,18033 5825,17898 5865,18070 5902,18081 5943,18473 5983,17975 6020,18004 6060,18305 6101,17718 6138,18312 6178,18400 6219,18422 6256,18074 6296,18012 6337,17993 6374,18140 6414,18231 6455,17916 6495,18246 6532,18305 6573,17806 6613,18041 6650,17982 6691,17953 6731,18180 6768,18173 6809,17949 6849,18188 6886,18004 6927,18085 6967,18294 7004,17883 7045,18312 7085,18022 7122,18052 7163,17824 7203,18279 7244,18165 7281,18081 7321,18030 7362,17898 7398,18004 7439,18055 7480,17865 7517,17663 7557,18316 7598,18059 7635,17912 7675,18041 7715,17784 7753,18121 7793,18250 7834,17891 7874,18583 7911,18143 7952,17605 7992,18048 8029,17986 8070,18235 8110,18055 8147,18077 8187,17696 8228,18243 8265,18576 8305,17971 8346,8756 8383,9467 8423,9834 8464,9881 8501,9742 8541,10244 8582,10134 8622,10563 8659,10237 8700,10002 8740,10189 8777,10325 8818,9951 8858,9962 8895,10222 8936,10270 8976,9911 9013,10237 9054,10167 9094,9815 9131,10101 9172,10226 9212,10490 9253,10127 9290,10149 9330,10244 9371,9969 9408,10362 9448,10417 9489,10274 9525,19291 9566,19217 9607,18972 9644,18704 9684,18411 9725,18176 9762,17857 9802,18462 9842,17967 9883,18158 9920,17957 9961,17667 10001,18055 10038,18004 10079,17883 10119,18294 10156,17916 10197,17887 10237,18067 10274,17916 10314,18015 10355,18184 10392,18286 10432,17850 10473,17696 10510,18184 10550,17964 10591,18264 10631,18121 10668,18125 10709,9178 10749,9313 10786,9295 10827,9559 10867,9881 10904,9874 10945,10087 10985,9804 11022,10358 11063,9588 11103,10156 11140,10336 11181,10314 11221,9955 11262,9958 11299,9977 11339,10013 11380,10321 11417,10145 11457,10530 11498,10274 11535,9999 11575,10453 11616,9691 11652,9889 11693,10318 11734,9984 11771,10013 11811,10138 11852,10006 11892,19305 11929,18902 11970,18609 12010,18422 12047,18305 12088,17938 12128,17817 12165,17850 12206,18224 12246,18140 12283,17718 12324,17700 12364,17887 12401,18045 12442,17836 12482,17861 12519,18286 12559,17979 12600,18257 12641,18077 12677,17982 12718,17660 12759,18389 12795,18055 12836,17857 12876,17857 12914,17824 12954,18173 12994,18008 13031,18070 13072,8701 13113,9280 13149,9423 13190,9577 13231,9977 13271,9988 13308,10277 13348,10046 13389,10211 13426,9867 13466,10072 13507,9735 13544,10479 13584,9834 13625,9925 13662,10024 13702,9683 13743,10332 13780,10035 13820,9852 13861,9966 13901,10142 13938,9958 13979,10145 14019,10134 14056,10189 14097,9881 14137,10013 14174,9621 14215,9918 14255,19481 14292,18689 14333,18869 14373,18517 14410,18294 14451,18169 14491,18059 14528,18088 14569,17934 14609,17975 14650,17979 14686,17638 14727,17857 14768,17876 14804,17751 14845,17605 14886,17693 14922,18158 14963,17854 15003,17810 15041,17773 15081,17982 15121,17938 15158,18121 15199,18022 15240,18173 15280,17711 15317,18048 15358,18129 15398,17894 15435,8917 15475,9372 15516,9350 15553,9705 15593,9632 15634,10054 15671,10010 15711,10116 15752,10167 15789,10002 15829,10329 15870,9801 15907,10127 15947,9676 15988,9925 16028,10061 16065,10153 16106,9951 16146,9962 16183,9966 16224,9892 16264,10021 16301,9838 16342,10178 16382,10076 16419,9929 16460,10178 16500,10032 16537,9764 16578,10021 16618,19221 16659,18572 16696,18829 16736,18481 16777,18077 16813,18077 16854,17879 16895,17942 16931,17630 16972,18198 17013,18030 17050,17990 17090,17854 17130,17821 17168,17843 17208,17656 17248,17795 17289,18165 17326,18198 17367,18022 17407,18022 17444,18004 17485,17722 17525,18041 17562,17707 17602,17700"/>
+        </g>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" stroke-linecap="square" d="M 4800,20467 L 17602,20467"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 5784,20467 L 5784,20394"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 7753,20467 L 7753,20394"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 9725,20467 L 9725,20394"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 11693,20467 L 11693,20394"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 13662,20467 L 13662,20394"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 15634,20467 L 15634,20394"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 17602,20467 L 17602,20394"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 4800,20467 L 4800,20347"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 6768,20467 L 6768,20347"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 8740,20467 L 8740,20347"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 10709,20467 L 10709,20347"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 12677,20467 L 12677,20347"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 14650,20467 L 14650,20347"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 16618,20467 L 16618,20347"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" stroke-linecap="square" d="M 4800,7737 L 17602,7737"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" stroke-linecap="square" d="M 4800,20467 L 4800,7737"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 4800,20467 L 4873,20467"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 4800,19991 L 4873,19991"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 4800,19514 L 4873,19514"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 4800,19041 L 4873,19041"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 4800,18569 L 4873,18569"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 4800,17630 L 4873,17630"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 4800,17165 L 4873,17165"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 4800,16699 L 4873,16699"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 4800,16234 L 4873,16234"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 4800,15772 L 4873,15772"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 4800,15314 L 4873,15314"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 4800,14855 L 4873,14855"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 4800,14397 L 4873,14397"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 4800,13488 L 4873,13488"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 4800,13037 L 4873,13037"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 4800,12586 L 4873,12586"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 4800,12139 L 4873,12139"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 4800,11692 L 4873,11692"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 4800,11245 L 4873,11245"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 4800,10801 L 4873,10801"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 4800,10358 L 4873,10358"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 4800,9478 L 4873,9478"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 4800,9042 L 4873,9042"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 4800,8606 L 4873,8606"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 4800,8170 L 4873,8170"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 4800,7737 L 4873,7737"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 4800,18100 L 4921,18100"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 4800,13943 L 4921,13943"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" d="M 4800,9918 L 4921,9918"/>
+        <path fill="none" stroke="rgb(0,0,0)" stroke-width="77" stroke-linejoin="round" stroke-linecap="square" d="M 17602,20467 L 17602,7737"/>
+        <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="4545" y="21318"><tspan font-family="Arial, sans-serif" font-size="917px" font-weight="400" fill="rgb(0,0,0)" stroke="none" style="white-space: pre">0</tspan></tspan></tspan></text>
+        <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="6256" y="21318"><tspan font-family="Arial, sans-serif" font-size="917px" font-weight="400" fill="rgb(0,0,0)" stroke="none" style="white-space: pre">50</tspan></tspan></tspan></text>
+        <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="7974" y="21318"><tspan font-family="Arial, sans-serif" font-size="917px" font-weight="400" fill="rgb(0,0,0)" stroke="none" style="white-space: pre">100</tspan></tspan></tspan></text>
+        <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="9942" y="21318"><tspan font-family="Arial, sans-serif" font-size="917px" font-weight="400" fill="rgb(0,0,0)" stroke="none" style="white-space: pre">150</tspan></tspan></tspan></text>
+        <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="11911" y="21318"><tspan font-family="Arial, sans-serif" font-size="917px" font-weight="400" fill="rgb(0,0,0)" stroke="none" style="white-space: pre">200</tspan></tspan></tspan></text>
+        <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="13883" y="21318"><tspan font-family="Arial, sans-serif" font-size="917px" font-weight="400" fill="rgb(0,0,0)" stroke="none" style="white-space: pre">250</tspan></tspan></tspan></text>
+        <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="15851" y="21318"><tspan font-family="Arial, sans-serif" font-size="917px" font-weight="400" fill="rgb(0,0,0)" stroke="none" style="white-space: pre">300</tspan></tspan></tspan></text>
+        <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="3388" y="18374"><tspan font-family="Arial, sans-serif" font-size="917px" font-weight="400" fill="rgb(0,0,0)" stroke="none" style="white-space: pre">1.5</tspan></tspan></tspan></text>
+        <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="2875" y="14218"><tspan font-family="Arial, sans-serif" font-size="917px" font-weight="400" fill="rgb(0,0,0)" stroke="none" style="white-space: pre">1.55</tspan></tspan></tspan></text>
+        <text class="SVGTextShape"><tspan class="TextParagraph"><tspan class="TextPosition" x="3388" y="10193"><tspan font-family="Arial, sans-serif" font-size="917px" font-weight="400" fill="rgb(0,0,0)" stroke="none" style="white-space: pre">1.6</tspan></tspan></tspan></text>
+       </g>
+      </g>
+     </g>
+    </g>
+   </g>
+  </g>
+ </g>
+</svg>

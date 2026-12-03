@@ -29,3 +29,8 @@ dist-ssr
 
 # Claude Code personal/local settings (may contain command history with secrets)
 .claude/settings.local.json
+research/bbl_pg2tt_mc/figures/pptx/uf/o-*.jpg
+research/bbl_pg2tt_mc/figures/pptx/uf/*.pdf
+research/bbl_pg2tt_mc/figures/pptx/uf/r/
+research/bbl_pg2tt_mc/figures/pptx/uf/x/crop_*.png
+research/bbl_pg2tt_mc/figures/pptx/uf/x/sheet.png
