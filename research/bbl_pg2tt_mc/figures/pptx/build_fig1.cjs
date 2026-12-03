@@ -1,7 +1,7 @@
 // Figure 1 (draft v1): mechanism A — interface reactions, spin selectivity, B=0 vs B>0 comparison.
 const pptxgen = require("pptxgenjs");
 const pres = new pptxgen();
-pres.defineLayout({ name: "FIG", width: 7.2, height: 5.6 });
+pres.defineLayout({ name: "FIG", width: 7.2, height: 6.1 });
 pres.layout = "FIG";
 pres.title = "Figure 1 mechanism A (draft v1)";
 
@@ -64,36 +64,49 @@ T("Only singlet hole pairs (S) can form a spin-0 bipolaron", bx, by + 1.68, 3.2,
 
 // ---------- (c) B = 0 vs B > 0 ----------
 label("c", 0.3, 2.75);
-T("Same gate voltage → same total hole charge (p + 2b = 12, schematic)", 0.6, 2.78, 6.2, 0.18, { fontSize: 7, italic: true, color: C.grey });
-function scene(x0, y0, title, nB, nP, nRec) {
-  T(title, x0, y0, 3.1, 0.18, { fontSize: 7.5, bold: true, align: "center" });
-  const y = y0 + 0.22;
-  rect(x0, y, 1.9, 1.15, C.pBg); rect(x0 + 1.9, y, 1.2, 1.15, C.nBg);
-  // grid of 4 cols x 3 rows in P(g2T-T)
-  const slots = [];
-  for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) slots.push([x0 + 0.12 + c * 0.42, y + 0.1 + r * 0.35]);
-  // bipolarons fill from the left, polarons from the junction side
-  let k = 0;
-  for (let i = 0; i < nB; i++) { const [px, py] = slots[[0, 4, 8, 1, 5, 9][i]]; circ(px, py - 0.02, 0.3, C.bip, "2+", 7); }
-  const pslots = [3, 7, 11, 2, 6, 10, 1, 5, 9].filter(i => ![0, 4, 8, 1, 5, 9].slice(0, nB).includes(i));
-  for (let i = 0; i < nP; i++) { const [px, py] = slots[pslots[i]]; circ(px + 0.03, py, 0.24, C.hole, "+", 7); }
-  for (let r = 0; r < 3; r++) circ(x0 + 2.35, y + 0.1 + r * 0.35, 0.24, C.elec, "−", 7);
-  // recombination arrows across the junction
-  for (let i = 0; i < nRec; i++) {
-    const yy = y + 0.15 + i * (0.85 / Math.max(nRec - 1, 1));
-    line(x0 + 1.72, yy, 0.55, 0, C.ink, { width: 1.25, endArrowType: "triangle" });
-  }
+T("Same gate voltage → same total hole charge, p + 2b = 12 (schematic, not to scale)", 0.6, 2.78, 6.2, 0.18, { fontSize: 7, italic: true, color: C.grey });
+function burst(x, y, d, color) {
+  s.addShape(pres.shapes.STAR_8_POINT, { x, y, w: d, h: d, fill: { color }, line: { color: "FFFFFF", width: 0.5 } });
 }
-scene(0.45, 3.0, "B = 0", 4, 4, 2);
-scene(3.8, 3.0, "B = 100 mT", 2, 8, 4);
-T("bipolarons b = 4, free holes p = 4\nfew recombination events → lower I", 0.45, 4.42, 3.1, 0.3, { fontSize: 7, align: "center" });
-T("bipolarons b = 2, free holes p = 8\nmore recombination events → higher I", 3.8, 4.42, 3.1, 0.3, { fontSize: 7, align: "center", bold: true, color: C.hole });
-// big arrow between scenes
-s.addShape(pres.shapes.RIGHT_ARROW, { x: 3.57, y: 3.65, w: 0.2, h: 0.25, fill: { color: C.grey }, line: { width: 0 } });
+// One scene: bulk carriers on the left, explicit recombination events along the junction.
+// nPev / nBev: polaron / bipolaron recombination events; bulkB / bulkP: carriers not at the junction.
+function scene(x0, y0, title, bulkB, bulkP, nPev, nBev) {
+  T(title, x0, y0, 3.1, 0.18, { fontSize: 7.5, bold: true, align: "center" });
+  const y = y0 + 0.22, H = 1.45, xi = x0 + 1.9;          // xi: junction line
+  rect(x0, y, 1.9, H, C.pBg); rect(xi, y, 1.2, H, C.nBg);
+  line(xi, y, 0, H, "9A9A9A", { width: 0.75, dashType: "dash" });
+  // bulk population (3 x 2 grid)
+  const g = []; for (let r = 0; r < 3; r++) for (let c = 0; c < 2; c++) g.push([x0 + 0.12 + c * 0.4, y + 0.15 + r * 0.42]);
+  let k = 0;
+  for (let i = 0; i < bulkB; i++, k++) circ(g[k][0], g[k][1], 0.28, C.bip, "2+", 6.5);
+  for (let i = 0; i < bulkP; i++, k++) circ(g[k][0] + 0.03, g[k][1] + 0.02, 0.22, C.hole, "+", 7);
+  // recombination events along the junction
+  const ev = [...Array(nBev).fill("b"), ...Array(nPev).fill("p")];
+  const step = H / (ev.length + 0.6);
+  ev.forEach((t, i) => {
+    const cy = y + step * (i + 0.8);
+    if (t === "b") circ(xi - 0.36, cy - 0.14, 0.28, C.bip, "2+", 6.5);
+    else circ(xi - 0.31, cy - 0.11, 0.22, C.hole, "+", 7);
+    burst(xi - 0.1, cy - 0.1, 0.2, t === "b" ? C.sink : "E9B634");
+    circ(xi + 0.09, cy - 0.11, 0.22, C.elec, "−", 7);
+    line(xi + 0.55, cy, -0.22, 0, C.elec, { width: 1, endArrowType: "triangle", flipH: true });
+  });
+  T("electrons\nsupplied\nfrom drain", xi + 0.62, y + H / 2 - 0.25, 0.55, 0.5, { fontSize: 6, color: C.elec, italic: true });
+}
+scene(0.45, 3.0, "B = 0", 2, 2, 2, 2);
+scene(3.8, 3.0, "B = 100 mT", 1, 4, 4, 1);
+T("b = 4, p = 4  →  2 polaron + 2 bipolaron recombinations\n4 electrons consumed  →  lower I", 0.3, 4.72, 3.4, 0.3, { fontSize: 7, align: "center" });
+T("b = 2, p = 8  →  4 polaron + 1 bipolaron recombinations\n5 electrons consumed  →  higher I", 3.65, 4.72, 3.4, 0.3, { fontSize: 7, align: "center", bold: true, color: C.hole });
+s.addShape(pres.shapes.RIGHT_ARROW, { x: 3.57, y: 3.8, w: 0.2, h: 0.25, fill: { color: C.grey }, line: { width: 0 } });
+// legend for the bursts
+circ(0.9, 5.12, 0.18, C.hole, "+", 6); burst(1.1, 5.11, 0.2, "E9B634"); circ(1.32, 5.12, 0.18, C.elec, "−", 6);
+T("polaron recombination  p + n → 0", 1.56, 5.1, 2.0, 0.22, { fontSize: 6.5 });
+circ(3.85, 5.1, 0.22, C.bip, "2+", 5.5); burst(4.09, 5.11, 0.2, C.sink); circ(4.31, 5.12, 0.18, C.elec, "−", 6);
+T("bipolaron recombination (sink)  b + n → p", 4.55, 5.1, 2.4, 0.22, { fontSize: 6.5, color: C.sink, bold: true });
 
 // causal chain
 const steps = ["B ≫ B_hf", "T₊, T₋ hole pairs\ndecoupled from S", "bipolaron formation ↓\n(sink still removes b)", "free holes p ↑\n(p + 2b fixed by gate)", "p + n recombination ↑", "I ↑\nMC > 0"];
-const bw = 0.95, gap = 0.15, cy = 4.9;
+const bw = 0.95, gap = 0.15, cy = 5.45;
 steps.forEach((t, i) => {
   const x = 0.4 + i * (bw + gap);
   const last = i === steps.length - 1;
