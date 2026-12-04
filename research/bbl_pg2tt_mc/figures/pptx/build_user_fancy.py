@@ -120,7 +120,6 @@ def pill(s, x, y, w, h, label, stops, color="FFFFFF", size=12):
     sh.adjustments[0] = 0.5
     set_fill(sh, stops=stops, ang=0)
     no_line(sh)
-    soft_shadow(sh, blur=5, dist=1.5, alpha=18)
     tf = sh.text_frame
     tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
     p = tf.paragraphs[0]
@@ -267,82 +266,71 @@ s3 = blank_slide()
 text(s3, 1.88, 0.22, 6.0, 0.64, [[("Figure 3", {"bold": True}), ("  (redesigned — new page)", {"size": 16, "color": GREY})]],
      size=28, font="Times New Roman")
 
-# (a) mechanism (reuse the picture already in the deck)
+# (a) mechanism: imported as native, editable shapes from mechA_figure1_v6.pptx,
+#     with every shadow / glow / halo removed and the old panel letters dropped.
 ax, ay, aw = 5.6, 1.0, 10.2
-from PIL import Image
-mw, mh = Image.open(UF + "x/mech.png").size
-s3.shapes.add_picture(UF + "x/mech.png", Inches(ax), Inches(ay), Inches(aw), Inches(aw * mh / mw))
+MECH_SRC = "mechA_figure1_v6.pptx"
+
+
+def import_mechanism(sl, src, x, y, w):
+    srcs = Presentation(src).slides[0]
+    keep = []
+    for sh in srcs.shapes:
+        nm = sh.name.split(":")[0]
+        if nm == "halo":                                   # elliptical glow behind pairs
+            continue
+        if sh.has_text_frame and sh.text_frame.text.strip() in ("a", "b", "c"):
+            continue                                       # old panel letters
+        keep.append(sh)
+    x0 = min(s_.left for s_ in keep); y0 = min(s_.top for s_ in keep)
+    x1 = max(s_.left + s_.width for s_ in keep); y1 = max(s_.top + s_.height for s_ in keep)
+    k = Inches(w) / (x1 - x0)
+    grp = sl.shapes.add_group_shape()
+    grp.name = "Mechanism (editable)"
+    tree = grp._element
+    for sh in keep:
+        el = copy.deepcopy(sh._element)
+        for eff in el.iter(qn("a:effectLst")):           # drop shadows and glows
+            for ch_ in list(eff):
+                eff.remove(ch_)
+        xfrm = el.find(".//" + qn("a:xfrm"))
+        off, ext = xfrm.find(qn("a:off")), xfrm.find(qn("a:ext"))
+        off.set("x", str(int(Inches(x) + (int(off.get("x")) - x0) * k)))
+        off.set("y", str(int(Inches(y) + (int(off.get("y")) - y0) * k)))
+        ext.set("cx", str(int(int(ext.get("cx")) * k)))
+        ext.set("cy", str(int(int(ext.get("cy")) * k)))
+        for e in el.iter():
+            if e.tag in (qn("a:rPr"), qn("a:defRPr"), qn("a:endParaRPr")) and e.get("sz"):
+                e.set("sz", str(int(round(int(e.get("sz")) * k / 100)) * 100 if int(e.get("sz")) * k >= 1000 else int(int(e.get("sz")) * k)))
+            if e.tag == qn("a:ln") and e.get("w"):
+                e.set("w", str(int(int(e.get("w")) * k)))
+            if e.tag == qn("a:bodyPr"):
+                for att in ("lIns", "tIns", "rIns", "bIns"):
+                    if e.get(att):
+                        e.set(att, str(int(int(e.get(att)) * k)))
+        tree.append(el)
+    # group extents = children extents (no extra scaling)
+    gx = tree.find(qn("p:grpSpPr")).find(qn("a:xfrm"))
+    if gx is None:
+        gx = etree.SubElement(tree.find(qn("p:grpSpPr")), qn("a:xfrm"))
+    for ch_ in list(gx):
+        gx.remove(ch_)
+    W_, H_ = int(Inches(w)), int((y1 - y0) * k)
+    for tag, a1, v1, a2, v2 in [("off", "x", Inches(x), "y", Inches(y)), ("ext", "cx", W_, "cy", H_),
+                                ("chOff", "x", Inches(x), "y", Inches(y)), ("chExt", "cx", W_, "cy", H_)]:
+        e = etree.SubElement(gx, qn("a:" + tag)); e.set(a1, str(int(v1))); e.set(a2, str(int(v2)))
+    # unique shape ids
+    nid = max(int(e.get("id")) for e in sl.shapes._spTree.iter(qn("p:cNvPr"))) + 1
+    for e in tree.iter(qn("p:cNvPr")):
+        if e is tree.find(qn("p:nvGrpSpPr")).find(qn("p:cNvPr")):
+            continue
+        e.set("id", str(nid)); nid += 1
+    return H_ / 914400
+
+
+ah = import_mechanism(s3, MECH_SRC, ax, ay, aw)
 panel_label(s3, ax - 0.35, ay - 0.35, "a")
-a_bottom = ay + aw * mh / mw
-
-
-# ---- redraw the two legend icons under (a) as native vector shapes (the raster ones look clipped)
-A_NS = 'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"'
-
-
-def _mix(c, other, t):
-    a = [int(c[i:i + 2], 16) for i in (0, 2, 4)]
-    b = [int(other[i:i + 2], 16) for i in (0, 2, 4)]
-    return "".join(f"{round(x + (y - x) * t):02X}" for x, y in zip(a, b))
-
-
-def radial(shape, stops, rect=(50000, 50000, 50000, 50000)):
-    spPr = shape._element.spPr
-    for tag in ("a:solidFill", "a:gradFill", "a:noFill"):
-        for e in spPr.findall(qn(tag)):
-            spPr.remove(e)
-    gs = "".join(f'<a:gs pos="{p}"><a:srgbClr val="{c}">' + ("" if al is None else f'<a:alpha val="{al}"/>')
-                 + "</a:srgbClr></a:gs>" for p, c, al in stops)
-    l, t, r, b = rect
-    el = etree.fromstring(f'<a:gradFill {A_NS} rotWithShape="1"><a:gsLst>{gs}</a:gsLst>'
-                          f'<a:path path="circle"><a:fillToRect l="{l}" t="{t}" r="{r}" b="{b}"/></a:path></a:gradFill>')
-    spPr.find(qn("a:prstGeom")).addnext(el)
-
-
-def sphere(sl, cx, cy, d, base, label, fsize):
-    o = sl.shapes.add_shape(MSO_SHAPE.OVAL, Inches(cx - d / 2), Inches(cy - d / 2), Inches(d), Inches(d))
-    radial(o, [(0, _mix(base, "FFFFFF", 0.5), None), (30000, _mix(base, "FFFFFF", 0.15), None),
-               (70000, base, None), (100000, _mix(base, "000000", 0.18), None)],
-           rect=(30000, 25000, 70000, 75000))
-    no_line(o)
-    tf = o.text_frame
-    tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
-    tf.vertical_anchor = MSO_ANCHOR.MIDDLE
-    p = tf.paragraphs[0]
-    p.alignment = PP_ALIGN.CENTER
-    r = p.add_run()
-    r.text = label
-    r.font.name = FONT
-    r.font.size = Pt(fsize)
-    r.font.bold = True
-    r.font.color.rgb = RGBColor.from_string("FFFFFF")
-    return o
-
-
-def halo(sl, cx, cy, w, h, color):
-    o = sl.shapes.add_shape(MSO_SHAPE.OVAL, Inches(cx - w / 2), Inches(cy - h / 2), Inches(w), Inches(h))
-    radial(o, [(0, color, 85000), (55000, color, 55000), (100000, color, 0)])
-    no_line(o)
-    return o
-
-
-kpx = aw / mw                                 # inches per image pixel
-PXY = lambda px, py: (ax + kpx * px, ay + kpx * py)
-for (x0, x1) in [(58, 197), (498, 634)]:      # cover the raster icons (white page background)
-    X0_, Y0_ = PXY(x0, 708)
-    X1_, Y1_ = PXY(x1, mh)
-    cov = s3.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(X0_), Inches(Y0_), Inches(X1_ - X0_), Inches(Y1_ - Y0_))
-    set_fill(cov, solid="FFFFFF")
-    no_line(cov)
-    cov.name = "cover raster legend icon"
-# polaron recombination  p + n -> 0
-hx, hy = PXY(128, 742)
-sphere(s3, *PXY(142, 742), kpx * 31, "4F86D2", "+", 10)
-sphere(s3, *PXY(172, 742), kpx * 31, "DA5A57", "−", 10)
-# bipolaron recombination (sink)  b + n -> p
-hx, hy = PXY(566, 742)
-sphere(s3, *PXY(569, 742), kpx * 41, "2E3E86", "2+", 10)
-sphere(s3, *PXY(606, 742), kpx * 31, "DA5A57", "−", 10)
+a_bottom = ay + ah
 
 
 def style_axis(axis, title, lo, hi, major, fmt="General", size=12, ttl_size=13, crosses=None):
