@@ -276,6 +276,78 @@ panel_label(s3, ax - 0.35, ay - 0.35, "a")
 a_bottom = ay + aw * mh / mw
 
 
+# ---- redraw the two legend icons under (a) as native vector shapes (the raster ones look clipped)
+A_NS = 'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"'
+
+
+def _mix(c, other, t):
+    a = [int(c[i:i + 2], 16) for i in (0, 2, 4)]
+    b = [int(other[i:i + 2], 16) for i in (0, 2, 4)]
+    return "".join(f"{round(x + (y - x) * t):02X}" for x, y in zip(a, b))
+
+
+def radial(shape, stops, rect=(50000, 50000, 50000, 50000)):
+    spPr = shape._element.spPr
+    for tag in ("a:solidFill", "a:gradFill", "a:noFill"):
+        for e in spPr.findall(qn(tag)):
+            spPr.remove(e)
+    gs = "".join(f'<a:gs pos="{p}"><a:srgbClr val="{c}">' + ("" if al is None else f'<a:alpha val="{al}"/>')
+                 + "</a:srgbClr></a:gs>" for p, c, al in stops)
+    l, t, r, b = rect
+    el = etree.fromstring(f'<a:gradFill {A_NS} rotWithShape="1"><a:gsLst>{gs}</a:gsLst>'
+                          f'<a:path path="circle"><a:fillToRect l="{l}" t="{t}" r="{r}" b="{b}"/></a:path></a:gradFill>')
+    spPr.find(qn("a:prstGeom")).addnext(el)
+
+
+def sphere(sl, cx, cy, d, base, label, fsize):
+    o = sl.shapes.add_shape(MSO_SHAPE.OVAL, Inches(cx - d / 2), Inches(cy - d / 2), Inches(d), Inches(d))
+    radial(o, [(0, _mix(base, "FFFFFF", 0.5), None), (30000, _mix(base, "FFFFFF", 0.15), None),
+               (70000, base, None), (100000, _mix(base, "000000", 0.18), None)],
+           rect=(30000, 25000, 70000, 75000))
+    no_line(o)
+    soft_shadow(o, blur=4, dist=1.5, alpha=25)
+    tf = o.text_frame
+    tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
+    tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+    p = tf.paragraphs[0]
+    p.alignment = PP_ALIGN.CENTER
+    r = p.add_run()
+    r.text = label
+    r.font.name = FONT
+    r.font.size = Pt(fsize)
+    r.font.bold = True
+    r.font.color.rgb = RGBColor.from_string("FFFFFF")
+    return o
+
+
+def halo(sl, cx, cy, w, h, color):
+    o = sl.shapes.add_shape(MSO_SHAPE.OVAL, Inches(cx - w / 2), Inches(cy - h / 2), Inches(w), Inches(h))
+    radial(o, [(0, color, 85000), (55000, color, 55000), (100000, color, 0)])
+    no_line(o)
+    return o
+
+
+kpx = aw / mw                                 # inches per image pixel
+PXY = lambda px, py: (ax + kpx * px, ay + kpx * py)
+for (x0, x1) in [(58, 197), (498, 634)]:      # cover the raster icons (white page background)
+    X0_, Y0_ = PXY(x0, 708)
+    X1_, Y1_ = PXY(x1, mh)
+    cov = s3.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(X0_), Inches(Y0_), Inches(X1_ - X0_), Inches(Y1_ - Y0_))
+    set_fill(cov, solid="FFFFFF")
+    no_line(cov)
+    cov.name = "cover raster legend icon"
+# polaron recombination  p + n -> 0
+hx, hy = PXY(128, 742)
+halo(s3, hx, hy, kpx * 132, kpx * 54, "F4B55A")
+sphere(s3, *PXY(114, 742), kpx * 31, "4F86D2", "+", 10)
+sphere(s3, *PXY(144, 742), kpx * 31, "DA5A57", "−", 10)
+# bipolaron recombination (sink)  b + n -> p
+hx, hy = PXY(566, 742)
+halo(s3, hx, hy, kpx * 132, kpx * 54, "4FC1BC")
+sphere(s3, *PXY(549, 742), kpx * 41, "2E3E86", "2+", 10)
+sphere(s3, *PXY(586, 742), kpx * 31, "DA5A57", "−", 10)
+
+
 def style_axis(axis, title, lo, hi, major, fmt="General", size=12, ttl_size=13, crosses=None):
     axis.minimum_scale, axis.maximum_scale, axis.major_unit = lo, hi, major
     axis.has_major_gridlines = False
