@@ -305,7 +305,6 @@ def sphere(sl, cx, cy, d, base, label, fsize):
                (70000, base, None), (100000, _mix(base, "000000", 0.18), None)],
            rect=(30000, 25000, 70000, 75000))
     no_line(o)
-    soft_shadow(o, blur=4, dist=1.5, alpha=25)
     tf = o.text_frame
     tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
     tf.vertical_anchor = MSO_ANCHOR.MIDDLE
@@ -338,14 +337,12 @@ for (x0, x1) in [(58, 197), (498, 634)]:      # cover the raster icons (white pa
     cov.name = "cover raster legend icon"
 # polaron recombination  p + n -> 0
 hx, hy = PXY(128, 742)
-halo(s3, hx, hy, kpx * 132, kpx * 54, "F4B55A")
-sphere(s3, *PXY(114, 742), kpx * 31, "4F86D2", "+", 10)
-sphere(s3, *PXY(144, 742), kpx * 31, "DA5A57", "−", 10)
+sphere(s3, *PXY(142, 742), kpx * 31, "4F86D2", "+", 10)
+sphere(s3, *PXY(172, 742), kpx * 31, "DA5A57", "−", 10)
 # bipolaron recombination (sink)  b + n -> p
 hx, hy = PXY(566, 742)
-halo(s3, hx, hy, kpx * 132, kpx * 54, "4FC1BC")
-sphere(s3, *PXY(549, 742), kpx * 41, "2E3E86", "2+", 10)
-sphere(s3, *PXY(586, 742), kpx * 31, "DA5A57", "−", 10)
+sphere(s3, *PXY(569, 742), kpx * 41, "2E3E86", "2+", 10)
+sphere(s3, *PXY(606, 742), kpx * 31, "DA5A57", "−", 10)
 
 
 def style_axis(axis, title, lo, hi, major, fmt="General", size=12, ttl_size=13, crosses=None):
